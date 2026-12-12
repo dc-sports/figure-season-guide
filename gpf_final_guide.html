@@ -264,20 +264,20 @@ document.querySelectorAll('.mimg').forEach(i=>i.src=MANDU);
    R: 종목별 선수 [이름, 국가, 쇼트 점수, 프리 점수(아직이면 null)]
    → 프리가 끝나면 4번째 칸에 점수만 넣으면 순위·총점·우승자 카드가 자동 계산돼요
    점수는 모두 ISU 공식 결과(results.isu.org) 기준 */
-const ASOF='12월 12일(토) 오전 11시';
+const ASOF='12월 12일(토) 밤 10시';
 const R={
  m:{n:'남자 싱글',c:'var(--men)',s1:'쇼트',s2:'프리',rows:[
   ['일리야 말리닌','USA',102.90,195.33],['다니엘 그라슬','ITA',102.41,184.60],['케빈 에이모즈','FRA',92.96,174.83],
   ['아당 시아오 힘 파','FRA',83.94,176.42],['미우라 가오','JPN',82.50,156.66],['미하일 셀레브코','EST',75.54,155.21]],
   note:'말리닌은 쇼트·프리 모두 1위로 그랑프리 파이널 <b>4연패</b>. 그라슬은 쇼트에서 말리닌과 0.49점 차까지 따라붙었어요'},
  w:{n:'여자 싱글',c:'var(--wom)',s1:'쇼트',s2:'프리',rows:[
-  ['시마다 마오','JPN',85.11,null],['나카이 아미','JPN',82.02,null],['지바 모네','JPN',76.49,null],
-  ['알렉산드라 이그나토바','AIN',75.38,null],['니나 페트로키나','EST',74.74,null],['아나스타시야 구바노바','GEO',62.29,null]],
-  note:'쇼트 1~3위를 일본이 휩쓸었어요. 컵 오브 차이나에서 쿼드 러츠를 성공한 이그나토바가 프리에서 얼마나 따라붙을지가 관전 포인트'},
+  ['시마다 마오','JPN',85.11,162.31],['나카이 아미','JPN',82.02,152.39],['지바 모네','JPN',76.49,147.91],
+  ['알렉산드라 이그나토바','AIN',75.38,136.46],['니나 페트로키나','EST',74.74,140.10],['아나스타시야 구바노바','GEO',62.29,130.33]],
+  note:'시니어 데뷔 시즌의 <b>시마다 마오</b>가 쇼트·프리 모두 1위로 첫 파이널 우승. 일본이 <b>시상대 1~3위를 독식</b>했어요. 이그나토바는 프리 5위(감점 1)로 4위에서 5위로 밀렸어요'},
  p:{n:'페어',c:'var(--pair)',s1:'쇼트',s2:'프리',rows:[
-  ['하제 / 볼로딘','GER',79.33,null],['메텔키나 / 베룰라바','GEO',76.97,null],['페레이라 / 미쇼','CAN',74.65,null],
-  ['호케 / 쿤켈','GER',69.55,null],['나가오카 / 모리구치','JPN',69.32,null],['에피모바 / 미트로파노프','USA',68.71,null]],
-  note:'세계 챔피언 하제 / 볼로딘이 2.36점 앞선 채 프리에 나서요'},
+  ['하제 / 볼로딘','GER',79.33,135.43],['메텔키나 / 베룰라바','GEO',76.97,133.62],['페레이라 / 미쇼','CAN',74.65,130.59],
+  ['호케 / 쿤켈','GER',69.55,123.79],['나가오카 / 모리구치','JPN',69.32,123.96],['에피모바 / 미트로파노프','USA',68.71,118.74]],
+  note:'세계 챔피언 <b>하제 / 볼로딘</b>이 쇼트·프리 모두 1위로 우승. 4위 호케 / 쿤켈과 5위 나가오카 / 모리구치는 <b>0.06점</b> 차'},
  d:{n:'아이스댄스',c:'var(--dance)',s1:'리듬',s2:'프리',rows:[
   ['푸르니에 보드리 / 시즈롱','FRA',85.46,130.23],['진가스 / 콜레스닉','USA',84.52,121.25],['카레이라 / 포노마렌코','USA',80.50,116.68],
   ['피어 / 깁슨','GBR',79.85,116.87],['데이비스 / 스몰킨','GEO',78.51,116.31],['로파레바 / 브리소','FRA',65.18,110.83]],
@@ -285,7 +285,7 @@ const R={
 };
 /* 주니어 파이널 (한국 선수 출전 종목 위주) */
 const JR={
- m:{n:'주니어 남자',rows:[['레프 라자레프','AIN',87.60,null],['리옌하오','NZL',85.64,null],['히로 깨우타팁','THA',80.52,null],['에비하라 다이야','JPN',75.58,null],['최하빈','KOR',72.72,null],['에안 바일러','SUI',69.21,null]]},
+ m:{n:'주니어 남자',rows:[['레프 라자레프','AIN',87.60,172.04],['리옌하오','NZL',85.64,131.71],['히로 깨우타팁','THA',80.52,146.68],['에비하라 다이야','JPN',75.58,122.75],['최하빈','KOR',72.72,137.03],['에안 바일러','SUI',69.21,112.44]]},
  w:{n:'주니어 여자',rows:[['하나 배스','AUS',75.40,133.11],['오카다 메이','JPN',74.73,126.52],['가나자와 스미카','JPN',70.24,130.49],['소피야 젭카','AIN',64.38,133.10],['류위쉬안','CHN',67.77,127.18],['왕이한','CHN',66.66,127.61]]}
 };
 /* 경기 일정 (한국시간, 현지보다 1시간 빠름) */
@@ -318,9 +318,9 @@ const isKr=c=>c==='KOR';
 function renderTop(){
  const fin=Object.values(R).filter(d=>standings(d.rows).done).length;
  document.getElementById('stat').innerHTML='<span>종목 완료 <b>'+fin+'/4</b></span>';
- const nx=SCH.find(x=>segState(x)!=='end');
+ const nx=fin===4?null:SCH.find(x=>segState(x)!=='end'); /* 4종목 점수가 다 들어오면 END */
  const nb=document.getElementById('next');
- if(!nx){nb.innerHTML='<span class="k">END</span><span class="m">모든 경기가 끝났어요 · 결과 탭에서 최종 순위 확인</span>';return}
+ if(!nx){nb.innerHTML='<span class="k">END</span><span class="m">모든 경기가 끝났어요 · 결과 탭에서 최종 순위 확인</span><span class="cd">최종</span>';return}
  const ms=KST(nx[0],nx[1])-Date.now();
  let cd;if(segState(nx)==='now')cd='진행 중';else{const m=Math.ceil(ms/6e4);cd=m>=1440?'D-'+Math.ceil(m/1440):(m>=60?Math.floor(m/60)+'시간 '+(m%60)+'분 후':m+'분 후')}
  nb.innerHTML='<span class="k">'+(segState(nx)==='now'?'LIVE':'NEXT')+'</span><span class="m">'+esc(nx[2])+' · '+dlabel(nx[0])+' '+nx[1]+'</span><span class="cd">'+cd+'</span>';
@@ -380,10 +380,10 @@ function viewJr(){
  kp.innerHTML='<div class="a"><span class="nm">최하빈</span><span class="cl">주니어 남자 싱글</span><span class="medal" style="background:var(--kor)">한국 유일 출전</span></div>'+
   '<div class="sc"><div><span>쇼트 ('+me.ar+'위)</span><b>'+f2(me.a)+'</b></div><div><span>프리</span><b>'+(me.b==null?'12/12 17:00':f2(me.b))+'</b></div><div class="t"><span>'+(jm.done?'최종 순위':'현재 순위')+'</span><b>'+(jm.list.indexOf(me)+1)+'위</b></div></div>'+
   '<div class="src">※ ISU 공식 결과 점수</div>'+
-  '<ul class="pts"><li>이번 그랑프리 파이널 출전자 중 한국 선수는 주니어 최하빈 한 명</li><li>시니어는 신지아가 2점 차로 파이널 진출을 놓쳐 출전자가 없어요</li></ul>';
+  '<ul class="pts"><li>쇼트 5위에서 프리 <b>3위</b>(137.03)로 끌어올려 최종 <b>4위</b>(209.75). 동메달 리옌하오(217.35)와 7.60점 차</li><li>쿼드러플 러츠 뒤 연결 점프를 붙이지 못하고 두 번째 쿼드에서 넘어진 게 아쉬웠어요(시즌 프리 최고점 170.20)</li><li>첫 출전이던 지난 시즌 6위에서 두 계단 올라섰어요</li><li>시니어는 신지아가 2점 차로 파이널 진출을 놓쳐 출전자가 없어요</li></ul>';
  p.append(kp);
  p.append(el('div','more','주니어 결과'));
- p.append(dCard('jm',{n:JR.m.n,c:'var(--men)',s1:'쇼트',s2:'프리',rows:JR.m.rows}));
+ p.append(dCard('jm',{n:JR.m.n,c:'var(--men)',s1:'쇼트',s2:'프리',rows:JR.m.rows,note:'라자레프가 쇼트·프리 1위로 우승. 깨우타팁은 태국 선수 최초로 주니어 파이널 메달(은)'}));
  p.append(dCard('jw',{n:JR.w.n,c:'var(--wom)',s1:'쇼트',s2:'프리',rows:JR.w.rows,note:'호주의 하나 배스가 쇼트·총점 1위. 젭카는 프리 2위(133.10)로 배스와 0.01점 차였지만 쇼트 6위가 발목'}));
  return p}
 
